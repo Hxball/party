@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHAOS PARTY</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="logo">🎲 CHAOS PARTY</div>
+      <div id="connection" class="connection">Conectando...</div>
+    </header>
+
+    <main>
+      <section id="homeScreen" class="screen">
+        <div class="hero">
+          <div class="hero-text">
+            <span class="eyebrow">¡LA FIESTA ESTÁ A PUNTO DE EMPEZAR!</span>
+            <h1>CHAOS<br><span>PARTY</span></h1>
+            <p>Un tablero, muchos amigos y un montón de caos.</p>
+          </div>
+          <div class="hero-dice">🎲</div>
+        </div>
+
+        <div class="panel setup-panel">
+          <h2>Prepara tu partida</h2>
+
+          <label for="playerName">Tu nombre</label>
+          <input id="playerName" maxlength="14" placeholder="Escribe tu nombre" value="Jugador">
+
+          <label>Elige tu personaje</label>
+          <div id="characterChoices" class="character-grid">
+            <button class="character selected" data-character="blue">🔵<span>Azul</span></button>
+            <button class="character" data-character="red">🔴<span>Rojo</span></button>
+            <button class="character" data-character="green">🟢<span>Verde</span></button>
+            <button class="character" data-character="yellow">🟡<span>Amarillo</span></button>
+            <button class="character" data-character="purple">🟣<span>Morado</span></button>
+            <button class="character" data-character="orange">🟠<span>Naranja</span></button>
+          </div>
+
+          <div class="button-row">
+            <button id="createRoomBtn" class="main-button">Crear partida</button>
+          </div>
+
+          <div class="join-area">
+            <label for="roomCodeInput">O únete a una partida</label>
+            <div class="join-row">
+              <input id="roomCodeInput" maxlength="6" placeholder="CÓDIGO">
+              <button id="joinRoomBtn" class="secondary-button">Unirse</button>
+            </div>
+          </div>
+          <p id="homeError" class="error"></p>
+        </div>
+      </section>
+
+      <section id="lobbyScreen" class="screen hidden">
+        <div class="panel lobby-panel">
+          <span class="eyebrow">SALA PRIVADA</span>
+          <h1>¡Que empiece la fiesta!</h1>
+          <p>Comparte este código con tus amigos:</p>
+          <div class="room-code">
+            <span id="roomCode">------</span>
+            <button id="copyCodeBtn" class="small-button">Copiar</button>
+          </div>
+
+          <h2>Jugadores <span id="playerCount">0/6</span></h2>
+          <div id="lobbyPlayers" class="player-list"></div>
+
+          <button id="startGameBtn" class="main-button">Empezar partida</button>
+          <p id="lobbyMessage" class="muted">Esperando jugadores...</p>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen hidden">
+        <div class="game-top">
+          <div class="game-title">
+            <span class="eyebrow">CHAOS PARTY</span>
+            <h2>La isla flotante</h2>
+          </div>
+          <div class="round-box">
+            <span>RONDA</span>
+            <strong id="roundText">1/10</strong>
+          </div>
+        </div>
+
+        <div class="game-layout">
+          <div class="board-wrap">
+            <div id="board3d"></div>
+            <div class="board-label">ISLA DEL CAOS</div>
+          </div>
+
+          <aside class="game-sidebar">
+            <div class="panel turn-panel">
+              <span class="eyebrow">TURNO ACTUAL</span>
+              <h2 id="turnText">Esperando...</h2>
+              <div id="diceResult" class="dice-result">🎲</div>
+              <button id="rollDiceBtn" class="main-button">Tirar dado</button>
+              <button id="buyStarBtn" class="secondary-button">Comprar estrella ⭐</button>
+              <button id="endTurnBtn" class="secondary-button">Terminar turno</button>
+              <p id="gameMessage" class="muted">¡Buena suerte!</p>
+            </div>
+
+            <div class="panel">
+              <h3>Clasificación</h3>
+              <div id="scoreboard" class="scoreboard"></div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="miniGamePanel" class="panel mini-panel hidden">
+          <h2>⚡ ¡MINIJUEGO!</h2>
+          <p>¡Pulsa el botón tantas veces como puedas!</p>
+          <div id="miniTimer">12</div>
+          <div id="miniScore">0 pulsaciones</div>
+          <button id="miniClickBtn" class="main-button">¡PULSAR!</button>
+        </div>
+      </section>
+
+      <section id="finishScreen" class="screen hidden">
+        <div class="panel finish-panel">
+          <div class="trophy">🏆</div>
+          <span class="eyebrow">FIN DE LA PARTIDA</span>
+          <h1>¡Tenemos un ganador!</h1>
+          <h2 id="winnerText">¡Enhorabuena!</h2>
+          <div id="finalScores" class="scoreboard"></div>
+          <button id="backHomeBtn" class="main-button">Volver al inicio</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
