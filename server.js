@@ -235,21 +235,23 @@ io.on("connection", socket => {
     joinRoom(socket, room, name, character);
   });
 
-  // EMPEZAR PARTIDA
+ 
+// EMPEZAR PARTIDA
 
-  socket.on("startGame", () => {
-    const room = [...rooms.values()].find(
-      room => room.players.some(p => p.id === socket.id)
-    );
+socket.on("startGame", () => {
+  const room = [...rooms.values()].find(
+    room => room.players.some(p => p.id === socket.id)
+  );
 
-    if (!room) return;
-    if (room.host !== socket.id) return;
-    if (room.players.length < 2) return;
-    if (room.phase !== "lobby") return;
+  if (!room) return;
+  if (room.host !== socket.id) return;
+  if (room.players.length < 2) return;
+  if (room.phase !== "lobby") return;
 
-    room.phase = "turn";
-    emitRoom(room);
-  });
+  room.phase = "playing";
+  emitRoom(room);
+});
+
 
   // TIRAR DADO
 
